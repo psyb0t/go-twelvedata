@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.0, 2026-12-03
+
+- Added the type `ResponseMutualFundWorldCompositionBondBreakdown`, with the fields `AverageMaturity`, `AverageDuration` and `CreditQuality`.
+- Changed the type of `ResponseMutualFundWorldComposition.BondBreakdown` from `*GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdown` to `*ResponseMutualFundWorldCompositionBondBreakdown`. Code that names the old type for this field must change.
+- Updated the doc comments of the `Page` and `PageSize` fields on the list params such as `GetBondsParams`, `GetCommoditiesParams`, `GetCryptocurrenciesParams`, `GetEtfParams` and `GetForexPairsParams`. Pages start at 1, and `PageSize` accepts 1 to 1000.
+- Updated the doc comment of `GetETFsListParams.OutputSize`. It accepts 1 to 50, or up to 1000 on the Enterprise plan.
+
 ## v0.7.1, 2026-11-27
 
 - Updated the doc comments of the `Isin` and `Cusip` fields on `EtfResponseItem`, `FundResponseItem` and `StocksResponseItem`. Returning these values needs the ISIN Data or CUSIP Data add-on.

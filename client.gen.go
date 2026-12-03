@@ -7757,6 +7757,18 @@ type IncomeStatementItemGrossProfit struct {
 	CostOfRevenue *IncomeStatementItemGrossProfitCostOfRevenue `json:"cost_of_revenue,omitempty"`
 }
 
+// ResponseMutualFundWorldCompositionBondBreakdown Breakdown of the fund’s bond holdings by maturity, duration, and credit quality
+type ResponseMutualFundWorldCompositionBondBreakdown struct {
+	// AverageMaturity Average maturity of bond holdings for the fund and its category
+	AverageMaturity *GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdownAverageMaturity `json:"average_maturity,omitempty"`
+
+	// AverageDuration Average duration of bond holdings for the fund and its category
+	AverageDuration *GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdownAverageDuration `json:"average_duration,omitempty"`
+
+	// CreditQuality Breakdown of the fund’s bond holdings by credit rating and their respective portfolio weights
+	CreditQuality *[]GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdownCreditQualityInner `json:"credit_quality,omitempty"`
+}
+
 // AssetsInfoLiabilities Liabilities information
 type AssetsInfoLiabilities struct {
 	// Equity EquityInfo represents equity information
@@ -20301,7 +20313,7 @@ type ResponseMutualFundWorldComposition struct {
 	TopHoldings *[]GetMutualFundsWorld200ResponseMutualFundCompositionTopHoldingsInner `json:"top_holdings,omitempty"`
 
 	// BondBreakdown Breakdown of the fund’s bond holdings by maturity, duration, and credit quality
-	BondBreakdown *GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdown `json:"bond_breakdown,omitempty"`
+	BondBreakdown *ResponseMutualFundWorldCompositionBondBreakdown `json:"bond_breakdown,omitempty"`
 }
 
 // ResponseMutualFundWorldPerformance Detailed performance of a mutual fund
@@ -22440,10 +22452,10 @@ type GetBondsParams struct {
 	// ShowPlan Adds info on which plan symbol is available
 	ShowPlan *bool `form:"show_plan,omitempty" json:"show_plan,omitempty"`
 
-	// Page Page number of the results to fetch
+	// Page Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Determines the number of data points returned in the output. If not specified, all available records are returned
+	// PageSize Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -22947,10 +22959,10 @@ type GetCommoditiesParams struct {
 	// Delimiter The separator used in the CSV response data
 	Delimiter *string `form:"delimiter,omitempty" json:"delimiter,omitempty"`
 
-	// Page Page number of the results to fetch
+	// Page Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Determines the number of data points returned in the output. If not specified, all available records are returned
+	// PageSize Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -23316,10 +23328,10 @@ type GetCryptocurrenciesParams struct {
 	// Delimiter The separator used in the CSV response data
 	Delimiter *string `form:"delimiter,omitempty" json:"delimiter,omitempty"`
 
-	// Page Page number of the results to fetch
+	// Page Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Determines the number of data points returned in the output. If not specified, all available records are returned
+	// PageSize Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -24294,10 +24306,10 @@ type GetEtfParams struct {
 	// IncludeDelisted Include delisted identifiers
 	IncludeDelisted *bool `form:"include_delisted,omitempty" json:"include_delisted,omitempty"`
 
-	// Page Page number of the results to fetch
+	// Page Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Determines the number of data points returned in the output. If not specified, all available records are returned
+	// PageSize Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -24348,7 +24360,7 @@ type GetETFsListParams struct {
 	// Page Page number
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// OutputSize Number of records in response
+	// OutputSize Number of records in response, from 1 to 50, or to 1000 on the Enterprise plan. A value outside this range returns an error.
 	OutputSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -24765,10 +24777,10 @@ type GetForexPairsParams struct {
 	// Delimiter The separator used in the CSV response data
 	Delimiter *string `form:"delimiter,omitempty" json:"delimiter,omitempty"`
 
-	// Page Page number of the results to fetch
+	// Page Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Determines the number of data points returned in the output. If not specified, all available records are returned
+	// PageSize Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -24833,10 +24845,10 @@ type GetFundsParams struct {
 	// ShowPlan Adds info on which plan symbol is available
 	ShowPlan *bool `form:"show_plan,omitempty" json:"show_plan,omitempty"`
 
-	// Page Page number of the results to fetch
+	// Page Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Determines the number of data points returned in the output. If not specified, all available records are returned
+	// PageSize Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -29036,7 +29048,7 @@ type GetMoneyMarketFundsListParams struct {
 	// Page Page number
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Number of records in response
+	// PageSize Number of records in response, from 1 to 50, or to 1000 on the Ultra and Enterprise plans. A value outside this range returns an error.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -29212,7 +29224,7 @@ type GetMutualFundsListParams struct {
 	// Page Page number
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Number of records in response
+	// PageSize Number of records in response, from 1 to 50, or to 1000 on the Ultra and Enterprise plans. A value outside this range returns an error.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
@@ -32004,10 +32016,10 @@ type GetStocksParams struct {
 	// IncludeDelisted Include delisted identifiers
 	IncludeDelisted *bool `form:"include_delisted,omitempty" json:"include_delisted,omitempty"`
 
-	// Page Page number of the results to fetch
+	// Page Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.
 	Page *int64 `form:"page,omitempty" json:"page,omitempty"`
 
-	// PageSize Determines the number of data points returned in the output. If not specified, all available records are returned
+	// PageSize Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.
 	PageSize *int64 `form:"outputsize,omitempty" json:"outputsize,omitempty"`
 }
 
