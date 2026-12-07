@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.0, 2026-12-07
+
+- Removed the type `ResponseMutualFundWorldCompositionBondBreakdown` and its fields `AverageMaturity`, `AverageDuration` and `CreditQuality`.
+- Changed the type of `ResponseMutualFundWorldComposition.BondBreakdown` from `*ResponseMutualFundWorldCompositionBondBreakdown` to `*GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdown`. Code that names the removed type must use the new one.
+
 ## v0.8.0, 2026-12-03
 
 - Added the type `ResponseMutualFundWorldCompositionBondBreakdown`, with the fields `AverageMaturity`, `AverageDuration` and `CreditQuality`.
