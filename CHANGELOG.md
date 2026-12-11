@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.10.0, 2026-12-11
+
+- Added the type `ResponseMutualFundWorldCompositionBondBreakdown`, with the fields `AverageMaturity`, `AverageDuration` and `CreditQuality`.
+- Changed the type of `ResponseMutualFundWorldComposition.BondBreakdown` from `*GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdown` to `*ResponseMutualFundWorldCompositionBondBreakdown`. Code that names the old type for this field must change.
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, which fixes standard library vulnerabilities found by govulncheck, including GO-2026-7049 in `net/http`.
+- Moved the development image `Dockerfile.dev` to `golang:1.26.12-trixie` and updated the Go version in the agent setup reference.
+
 ## v0.9.0, 2026-12-07
 
 - Removed the type `ResponseMutualFundWorldCompositionBondBreakdown` and its fields `AverageMaturity`, `AverageDuration` and `CreditQuality`.
