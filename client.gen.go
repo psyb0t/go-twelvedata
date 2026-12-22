@@ -7757,18 +7757,6 @@ type IncomeStatementItemGrossProfit struct {
 	CostOfRevenue *IncomeStatementItemGrossProfitCostOfRevenue `json:"cost_of_revenue,omitempty"`
 }
 
-// ResponseMutualFundWorldCompositionBondBreakdown Breakdown of the fund’s bond holdings by maturity, duration, and credit quality
-type ResponseMutualFundWorldCompositionBondBreakdown struct {
-	// AverageMaturity Average maturity of bond holdings for the fund and its category
-	AverageMaturity *GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdownAverageMaturity `json:"average_maturity,omitempty"`
-
-	// AverageDuration Average duration of bond holdings for the fund and its category
-	AverageDuration *GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdownAverageDuration `json:"average_duration,omitempty"`
-
-	// CreditQuality Breakdown of the fund’s bond holdings by credit rating and their respective portfolio weights
-	CreditQuality *[]GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdownCreditQualityInner `json:"credit_quality,omitempty"`
-}
-
 // AssetsInfoLiabilities Liabilities information
 type AssetsInfoLiabilities struct {
 	// Equity EquityInfo represents equity information
@@ -11691,6 +11679,26 @@ type DividendsCalendarItem struct {
 	//
 	// Example: 0.75
 	Amount float64 `json:"amount"`
+
+	// PaymentDate Stands for the payment date, `null` when it is unknown
+	//
+	// Example: 2024-03-14
+	PaymentDate *string `json:"payment_date,omitempty"`
+
+	// RecordDate Stands for the record date, `null` when it is unknown
+	//
+	// Example: 2024-02-15
+	RecordDate *string `json:"record_date,omitempty"`
+
+	// DeclarationDate Stands for the declaration date, `null` when it is unknown
+	//
+	// Example: 2023-11-28
+	DeclarationDate *string `json:"declaration_date,omitempty"`
+
+	// Type Type of the payout: `regular`, `special` or `regular_and_special`, `null` when it is unknown
+	//
+	// Example: regular
+	Type *string `json:"type,omitempty"`
 }
 
 // ETFsListResponseItem defines model for ETFsListResponseItem.
@@ -12503,6 +12511,26 @@ type GetDividends200ResponseDividendsInner struct {
 	//
 	// Example: 0.22
 	Amount float64 `json:"amount"`
+
+	// PaymentDate Stands for the payment date, `null` when it is unknown
+	//
+	// Example: 2021-08-12
+	PaymentDate *string `json:"payment_date,omitempty"`
+
+	// RecordDate Stands for the record date, `null` when it is unknown
+	//
+	// Example: 2021-08-09
+	RecordDate *string `json:"record_date,omitempty"`
+
+	// DeclarationDate Stands for the declaration date, `null` when it is unknown
+	//
+	// Example: 2021-07-27
+	DeclarationDate *string `json:"declaration_date,omitempty"`
+
+	// Type Type of the payout: `regular`, `special` or `regular_and_special`, `null` when it is unknown
+	//
+	// Example: regular
+	Type *string `json:"type,omitempty"`
 }
 
 // GetETFsFamily200Response defines model for GetETFsFamily_200_response.
@@ -20313,7 +20341,7 @@ type ResponseMutualFundWorldComposition struct {
 	TopHoldings *[]GetMutualFundsWorld200ResponseMutualFundCompositionTopHoldingsInner `json:"top_holdings,omitempty"`
 
 	// BondBreakdown Breakdown of the fund’s bond holdings by maturity, duration, and credit quality
-	BondBreakdown *ResponseMutualFundWorldCompositionBondBreakdown `json:"bond_breakdown,omitempty"`
+	BondBreakdown *GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdown `json:"bond_breakdown,omitempty"`
 }
 
 // ResponseMutualFundWorldPerformance Detailed performance of a mutual fund

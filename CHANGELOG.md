@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.13.0, 2026-12-22
+
+- Removed the type `ResponseMutualFundWorldCompositionBondBreakdown` and its fields `AverageMaturity`, `AverageDuration` and `CreditQuality`.
+- Changed the type of `ResponseMutualFundWorldComposition.BondBreakdown` from `*ResponseMutualFundWorldCompositionBondBreakdown` to `*GetMutualFundsWorld200ResponseMutualFundCompositionBondBreakdown`. Code that names the removed type must change.
+- Added the fields `PaymentDate`, `RecordDate`, `DeclarationDate` and `Type` to `DividendsCalendarItem` and `GetDividends200ResponseDividendsInner`. All are optional `*string` values, `nil` when unknown. `Type` is `regular`, `special` or `regular_and_special`.
+
 ## v0.12.0, 2026-12-20
 
 - Added the type `ResponseMutualFundWorldCompositionBondBreakdown`, with the fields `AverageMaturity`, `AverageDuration` and `CreditQuality`.
